@@ -5,9 +5,8 @@ with open('input2.txt') as file:
 def f(a, b):
     val = 0
     lb = len(b)
-    p = len(a) - 1
-    while len(a) < lb:
-        a = a[p] + a
+    if len(a) < lb:
+        a = a * ((lb // len(a)) + 1)
     if len(a) > lb:
         a = a[len(a) - lb:]
     for i in range(lb):
